@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FocusEvent } from 'react'
 import { motion } from 'framer-motion'
+import LoadingImage from './LoadingImage'
 import { ArrowRight, Award, ZoomIn } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { certificates } from '../data/certificates'
@@ -94,7 +95,7 @@ function HomeCertificatesSection() {
                     className="group relative flex h-full min-h-[420px] w-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-neutral-950/70 text-left shadow-[0_20px_55px_rgba(0,0,0,0.28)] transition duration-300 hover:border-yellow-300/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-300"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-black/30">
-                      <img
+                      <LoadingImage
                         src={certificate.image}
                         alt={certificate.title}
                         loading="lazy"

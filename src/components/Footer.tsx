@@ -1,7 +1,7 @@
 import { motion } from "framer-motion"
 import { ArrowUpRight, Mail, Phone } from "lucide-react"
 import { NavLink } from "react-router-dom"
-import fmLogo from "../assets/fm_logo.png"
+import fmLogo from "../assets/fm_logo.webp"
 import { navigationLinks, siteProfile, socialLinks } from "../data/site"
 import SocialIcon from "./SocialIcon"
 
@@ -23,6 +23,10 @@ const Footer = () => {
               transition={{ type: "spring", stiffness: 300 }}
               src={fmLogo}
               alt="FM logo"
+              width={80}
+              height={80}
+              loading="lazy"
+              decoding="async"
               className="h-20 w-20 object-contain drop-shadow-[0_0_28px_rgba(250,204,21,0.35)]"
             />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-neutral-400">
@@ -110,6 +114,12 @@ const Footer = () => {
               </motion.div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-12 border-t border-white/15 pt-8 sm:mt-16 sm:pt-12">
+          <p className="select-none text-center text-[clamp(2rem,8.8vw,7.5rem)] font-black leading-[1.1] tracking-[-0.065em] text-neutral-500 sm:whitespace-nowrap">
+            Firudin Maniyev
+          </p>
         </div>
 
         {/* Divider */}

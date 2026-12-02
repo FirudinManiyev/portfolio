@@ -24,7 +24,7 @@ import dizaynxSeminarImage from "../assets/images/sertifikatlar/dizaynx_seminar.
 import excelDataPrimeImage from "../assets/images/sertifikatlar/excel_dataprime.webp";
 import frontendUdemyImage from "../assets/images/sertifikatlar/frontend_udemy.webp";
 import gitUdemyImage from "../assets/images/sertifikatlar/git_udemy.webp";
-import gsmfImage from "../assets/images/sertifikatlar/gsmf.webp";
+import gsmfImage from "../assets/images/sertifikatlar/gsmf2025.webp";
 import holbertonHackathonImage from "../assets/images/sertifikatlar/holberton_school_hackathon.webp";
 import itEssentialsImage from "../assets/images/sertifikatlar/it_essentials_ugur_academy.webp";
 import codeKloudWebinarImage from "../assets/images/sertifikatlar/it_vebinar_codekloud_academy.webp";

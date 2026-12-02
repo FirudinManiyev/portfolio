@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import LoadingImage from '../components/LoadingImage';
 import { education } from '../data/education';
 import PageHeader from '../components/PageHeader';
 
@@ -58,7 +59,7 @@ function Education() {
                             >
                                 <div className="flex-shrink-0 md:w-1/3 lg:w-1/4">
                                     <div className="w-full h-48 sm:h-56 md:h-full rounded-2xl overflow-hidden border border-[#27272A]">
-                                        <img
+                                        <LoadingImage
                                             src={edu.image}
                                             alt={edu.institution}
                                             className="w-full h-full object-cover"

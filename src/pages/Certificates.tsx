@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import LoadingImage from '../components/LoadingImage';
 import { certificates } from '../data/certificates';
 import { ZoomIn } from 'lucide-react';
 import ImageLightbox from '../components/ImageLightbox';
@@ -91,7 +92,7 @@ function Certificates() {
                             onClick={() => setSelectedImage(cert.image)}
                         >
                             <div className="relative overflow-hidden aspect-[4/3]">
-                                <img
+                                <LoadingImage
                                     src={cert.image}
                                     alt={cert.title}
                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

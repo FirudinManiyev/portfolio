@@ -201,13 +201,20 @@ const ShapeGrid: React.FC<ShapeGridProps> = ({
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     };
 
-    const updateAnimation = () => {
+    let lastFrameTime = 0;
+    const updateAnimation = (timestamp: number) => {
       if (document.hidden || isReducedMotion) {
         requestRef.current = null;
         return;
       }
 
-      const effectiveSpeed = Math.max(speed, 0.1);
+      const elapsed = timestamp - lastFrameTime;
+      if (elapsed < 1000 / 30) {
+        requestRef.current = requestAnimationFrame(updateAnimation);
+        return;
+      }
+      lastFrameTime = timestamp;
+      const effectiveSpeed = Math.max(speed, 0.1) * Math.min(elapsed, 100) / (1000 / 60);
       const wrapX = isHex ? hexHoriz * 2 : squareSize;
       const wrapY = isHex ? hexVert : isTri ? squareSize * 2 : squareSize;
 
@@ -336,6 +343,7 @@ const ShapeGrid: React.FC<ShapeGridProps> = ({
     window.addEventListener('mousemove', handleWindowMouseMove);
 
     const startAnimation = () => {
+      lastFrameTime = 0;
       if (requestRef.current !== null) cancelAnimationFrame(requestRef.current);
 
       if (document.hidden || isReducedMotion) {

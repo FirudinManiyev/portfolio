@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import type { Project } from '../data/projects'
 import { getProjectPath } from '../data/projectRoutes'
 import SocialIcon from './SocialIcon'
+import LoadingImage from './LoadingImage'
 
 interface ProjectCardProps {
   project: Project
@@ -27,7 +28,7 @@ function ProjectCard({ project, compact = false, headingLevel = 'h2' }: ProjectC
       />
 
       <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-black/25">
-        <img
+        <LoadingImage
           src={project.image}
           alt={`${project.title} layihəsinin ekran görüntüsü`}
           loading="lazy"

@@ -1,19 +1,22 @@
 import { motion } from 'framer-motion';
+import { lazy } from 'react';
 import type { Variants } from 'framer-motion';
 import { ArrowRight, Award, BriefcaseBusiness, Download, GraduationCap, Mail, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import TypewriterAnimation from '../components/TypewriterAnimation';
-import ContactSection from '../components/ContactSection';
-import HomeSkillsSection from '../components/HomeSkillsSection';
-import HomeProjectsSection from '../components/HomeProjectsSection';
-import HomeCertificatesSection from '../components/HomeCertificatesSection';
+import DeferredSection from '../components/DeferredSection';
 import ProfileCard from '../components/ProfileCard';
 import SocialIcon from '../components/SocialIcon';
 import firudinProfileImage from '../assets/firudinmaniyev.jpeg';
-import fmLogo from '../assets/fm_logo.png';
+import fmLogo from '../assets/fm_logo.webp';
 import { about } from '../data/about';
 import { education } from '../data/education';
 import { siteProfile, socialLinks } from '../data/site';
+
+const ContactSection = lazy(() => import('../components/ContactSection'));
+const HomeSkillsSection = lazy(() => import('../components/HomeSkillsSection'));
+const HomeProjectsSection = lazy(() => import('../components/HomeProjectsSection'));
+const HomeCertificatesSection = lazy(() => import('../components/HomeCertificatesSection'));
 
 const heroContainerVariants: Variants = {
 	hidden: { opacity: 0 },
@@ -384,13 +387,13 @@ function Home() {
 				</div>
 			</section>
 
-			<HomeCertificatesSection />
+			<DeferredSection><HomeCertificatesSection /></DeferredSection>
 
-			<HomeSkillsSection />
+			<DeferredSection><HomeSkillsSection /></DeferredSection>
 
-			<HomeProjectsSection />
+			<DeferredSection><HomeProjectsSection /></DeferredSection>
 
-			<ContactSection />
+			<DeferredSection><ContactSection /></DeferredSection>
 
 		</div>
 	);
